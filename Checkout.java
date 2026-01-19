@@ -1,18 +1,28 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 public class Checkout{
+
+//Declare Arraylist for products
+static ArrayList<String> products = new ArrayList<>();
+
+//Declare array list for pieces of each product
+static ArrayList<Integer> productPieces = new ArrayList<>();
+ 
+//Declare ArrayList for productPrizePerUnit
+static ArrayList<Double> productPrizePerUnit = new ArrayList<>();
+
+
+//Declare Arraylist for totalPrize for each product
+static ArrayList<Double> totalPrizePerProduct = new ArrayList<>();
+
+
+
+
+
 public static void main(String... args){
 
 Scanner input = new Scanner(System.in);
 
-//Declare Arraylist for products
-ArrayList<String> products = new ArrayList<>();
-
-//Declare array list for pieces of each product
-ArrayList<Integer> productPieces = new ArrayList<>();
- 
-//Declare ArrayList for productPrizePerUnit
-ArrayList<Double> productPrizePerUnit = new ArrayList<>();
 
 //Taking customers name
 System.out.print("What is the customer's Name");
@@ -46,6 +56,10 @@ System.out.println("What is your name: ");
 String cashierName = input.nextLine();
 
 System.out.println("How much discount will he get: ");
+int discount = input.nextInt();
+
+
+
 
 
 
@@ -82,7 +96,20 @@ public static String storeAndCustomerDetails(String cashierName, String customer
 }
 
 
+public static void calculateEachProducts(){
 
+	for(int index = 0; index <= products.size(); index++){
+
+		int pieces = productPieces.get(index);
+		double prizePerUnit = productPrizePerUnit.get(index);
+		
+		double totalPrizeOfEachProductBought = pieces * prizePerUnit;
+
+		totalPrizePerProduct.add(totalPrizeOfEachProductBought);
+	}
+	
+
+}
 
 
 
